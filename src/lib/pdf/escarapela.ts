@@ -17,6 +17,8 @@ const CORTE = "#bbbbbb";
 export type PersonaEscarapela = {
   shortId: string; role: string; firstName: string; lastName: string;
   company?: string; jobTitle?: string; badgeFirstName?: string; badgeLastName?: string;
+  /** El PIN del pasaporte: va bajo el QR para que la persona lo tenga a mano. */
+  viewPin?: string | null;
 };
 type Align = "left" | "center" | "right";
 type Cfg = {
@@ -157,7 +159,12 @@ function nombre(l: Lienzo, b: Bloque, w: number, max: number, min: number, alto:
   return { ns: min, lineas: [b.first, b.last].filter(Boolean) };
 }
 
-const ID_QR = (shortId: string) => shortId.slice(0, 6).toUpperCase(); // el PIN no se imprime: va en el correo
+/**
+ * Lo que va bajo el QR: el PIN del pasaporte, para que nadie dependa de un
+ * correo el día del evento. Cambiar o borrar datos que ya estaban pide además
+ * confirmación por correo. Sin PIN, el inicio del código.
+ */
+const ID_QR = (p: PersonaEscarapela) => p.viewPin || p.shortId.slice(0, 6).toUpperCase();
 
 // Lado a lado: nombre a la izquierda, QR a la derecha.
 function lado(l: Lienzo, p: PersonaEscarapela, x: number, y: number, w: number, h: number, c: Cfg, o: OpcionesEscarapela) {
@@ -170,7 +177,7 @@ function lado(l: Lienzo, p: PersonaEscarapela, x: number, y: number, w: number, 
     const colH = qrSize + idS + 2;
     const qx = x + w - qrSize, qy = y + Math.max(0, (h - colH) / 2);
     l.qr(`${o.sitio}/pasaporte/${p.shortId}`, qx, qy, qrSize);
-    l.linea(ID_QR(p.shortId), false, qx, qy + qrSize + 2, qrSize, idS, 5, "center", GRIS);
+    l.linea(ID_QR(p), false, qx, qy + qrSize + 2, qrSize, idS, 5, "center", GRIS);
     textW = w - qrSize - w * 0.05;
   }
 
@@ -217,7 +224,7 @@ function apilada(l: Lienzo, p: PersonaEscarapela, x: number, y: number, w: numbe
     ty += g;
     const qx = x + (w - qrSize) / 2;
     l.qr(`${o.sitio}/pasaporte/${p.shortId}`, qx, ty, qrSize);
-    l.linea(ID_QR(p.shortId), false, qx, ty + qrSize + 2, qrSize, idS, 5, "center", GRIS);
+    l.linea(ID_QR(p), false, qx, ty + qrSize + 2, qrSize, idS, 5, "center", GRIS);
   }
 }
 
@@ -349,7 +356,7 @@ export function presetDesde(b: Record<string, unknown>): PresetEscarapela {
 
 /** Dos personas de muestra para la vista previa: un nombre corto y uno que obliga a partir. */
 export const MUESTRA: PersonaEscarapela[] = [
-  { shortId: "muestra00001", role: "attendee", firstName: "Lucía", lastName: "Peña", jobTitle: "Estudiante de sistemas", company: "Universidad Demo" },
+  { shortId: "muestra00001", role: "attendee", firstName: "Lucía", lastName: "Peña", jobTitle: "Estudiante de sistemas", company: "Universidad Demo", viewPin: "4821" },
   { shortId: "muestra00002", role: "speaker", firstName: "María Fernanda", lastName: "Rodríguez-Echeverría", badgeFirstName: "María Fernanda", badgeLastName: "Rodríguez-Echeverría",
     jobTitle: "Arquitecta de soluciones en la nube", company: "Universidad Nacional Abierta y a Distancia" },
 ];
