@@ -150,7 +150,6 @@ confirmación ya enviados siguen abriendo; después dejan de valer.
 Las plantillas ya guardadas en la base no se actualizan solas con la semilla: para que
 el correo del pase lleve el PIN y el enlace del pasaporte, añade a «Registro confirmado ·
 presencial» las variables `{pin}` y `{pasaporte}` (o restaura su texto de fábrica).
-Las escarapelas ya impresas llevan el PIN: reimprímelas.
 
 ## Después
 

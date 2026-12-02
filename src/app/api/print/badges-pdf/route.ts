@@ -51,7 +51,7 @@ export const POST = ruta(async (req: NextRequest) => {
     ?? await PrintConfig.findOne({ isDefault: true }).lean<PresetEscarapela>();
 
   const docs = await Passport.find({ shortId: { $in: shortIds } })
-    .select("shortId role firstName lastName company jobTitle badgeFirstName badgeLastName")
+    .select("shortId role firstName lastName company jobTitle viewPin badgeFirstName badgeLastName")
     .lean<PersonaEscarapela[]>();
   const byId = new Map(docs.map((d) => [d.shortId, d]));
   const people = shortIds.map((id) => byId.get(id)).filter(Boolean) as PersonaEscarapela[];

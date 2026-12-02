@@ -64,8 +64,12 @@ IP, y las imágenes de marca se piden en cada visita y desde los proxies de los 
   `qrCode` (la puerta y el pase: `/api/passes`), `shortId` (lo que se comparte
   del pasaporte y va en el QR de la escarapela) y `tokenConfirmacion` (el
   enlace de confirmación). Ver un pasaporte compartido no da el pase ni la confirmación.
-- El PIN del pasaporte no se imprime en la escarapela: llega en el correo del
-  pase. Viaja en el cuerpo de un `POST` (entrar como dueño, sellar, editar), nunca en la URL.
+- El PIN del pasaporte va impreso bajo el QR de la escarapela (y en el correo del
+  pase): así nadie depende de encontrar un correo el día del evento, y sirve
+  también cuando la inscripción se hace por fuera y se importa. Quien lo vea
+  sólo puede llenar campos vacíos; cambiar o borrar lo que ya estaba pide
+  confirmación por correo al dueño. Viaja en el cuerpo de un `POST` (entrar como
+  dueño, sellar, editar), nunca en la URL.
 - Los enlaces de confirmación enviados antes de separar los identificadores
   (que llevan el `qrCode`) y las páginas de pasaporte con el `shortId` viejo
   siguen valiendo hasta `fecha.fin` del evento; después, no.
